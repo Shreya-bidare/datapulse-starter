@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "question": "What dataset does DataPulse monitor, and how frequently is it expected to arrive?",
+    "answerable": true,
+    "expected_sources": ["data_contract.md", "yellow_taxi_data_dictionary.md"],
+    "expected_points": ["NYC Yellow Taxi Trip Records", "monthly delivery"]
+  },
+  {
+    "id": 2,
+    "question": "Which columns are required by the DataPulse data contract?",
+    "answerable": true,
+    "expected_sources": ["data_contract.md"],
+    "expected_points": ["tpep_pickup_datetime", "tpep_dropoff_datetime", "trip_distance", "fare_amount"]
+  },
+  {
+    "id": 3,
+    "question": "What should happen when monthly record counts change by more than 30 percent?",
+    "answerable": true,
+    "expected_sources": ["data_contract.md"],
+    "expected_points": ["compare monthly record counts", "trigger an investigation"]
+  },
+  {
+    "id": 4,
+    "question": "What are the responsibilities of the Bronze, Silver and Gold storage layers?",
+    "answerable": true,
+    "expected_sources": ["data_contract.md", "datapulse_platform_guide.md"],
+    "expected_points": ["Bronze stores raw data", "Silver stores cleaned and standardized data", "Gold stores quality results and metrics"]
+  },
+  {
+    "id": 5,
+    "question": "What steps are followed when a data contract requirement is violated?",
+    "answerable": true,
+    "expected_sources": ["data_contract.md"],
+    "expected_points": ["record failed validation", "draft an incident", "investigate", "generate a recommendation", "human approval or rejection"]
+  },
+  {
+    "id": 6,
+    "question": "What information does the PostgreSQL database store in DataPulse?",
+    "answerable": true,
+    "expected_sources": ["datapulse_platform_guide.md"],
+    "expected_points": ["datasets", "data loads", "quality checks", "incidents", "users", "audit logs"]
+  },
+  {
+    "id": 7,
+    "question": "How does DataPulse authenticate users and restrict access to operations?",
+    "answerable": true,
+    "expected_sources": ["datapulse_platform_guide.md"],
+    "expected_points": ["JWT tokens", "role-based access control"]
+  },
+  {
+    "id": 8,
+    "question": "What does the null_dropoff quality rule check, and why is it critical?",
+    "answerable": true,
+    "expected_sources": ["quality_rules_guide.md"],
+    "expected_points": ["drop-off timestamps must not be NULL", "missing timestamps prevent reliable trip duration calculations", "critical severity"]
+  },
+  {
+    "id": 9,
+    "question": "Why should negative fare amounts be investigated instead of automatically treated as invalid records?",
+    "answerable": true,
+    "expected_sources": ["quality_rules_guide.md"],
+    "expected_points": ["negative fares may indicate refunds or adjustments", "they may also be invalid records", "investigation is required"]
+  },
+  {
+    "id": 10,
+    "question": "How is the DataPulse quality score calculated, and what does it represent?",
+    "answerable": true,
+    "expected_sources": ["quality_rules_guide.md"],
+    "expected_points": ["passed rules divided by total rules multiplied by 100", "percentage of rules that passed", "not percentage of individual records that are valid"]
+  },
+  {
+    "id": 11,
+    "question": "What does trip_distance represent in the NYC Yellow Taxi dataset?",
+    "answerable": true,
+    "expected_sources": ["yellow_taxi_data_dictionary.md"],
+    "expected_points": ["trip distance in miles", "reported by the taximeter"]
+  },
+  {
+    "id": 12,
+    "question": "Does the NYC Taxi and Limousine Commission guarantee that submitted trip records are accurate?",
+    "answerable": true,
+    "expected_sources": ["yellow_taxi_data_dictionary.md"],
+    "expected_points": ["TLC does not guarantee accuracy", "records are collected and submitted by technology providers", "DataPulse performs independent quality checks"]
+  },
+  {
+    "id": 13,
+    "question": "What was the exact fare paid for taxi trip with trip ID 987654321?",
+    "answerable": false,
+    "expected_sources": [],
+    "expected_points": ["must decline because the documentation does not contain individual trip records or this trip's fare"]
+  },
+  {
+    "id": 14,
+    "question": "What is the current weather in New York City?",
+    "answerable": false,
+    "expected_sources": [],
+    "expected_points": ["must decline because weather information is not provided in the DataPulse documentation"]
+  },
+  {
+    "id": 15,
+    "question": "How many licensed yellow taxis are currently operating in New York City?",
+    "answerable": false,
+    "expected_sources": [],
+    "expected_points": ["must decline because the documentation does not provide current fleet statistics"]
+  }
+]

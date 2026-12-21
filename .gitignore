@@ -1,0 +1,20 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated pipeline data
+pipeline/data/bronze/*
+pipeline/data/silver/*
+pipeline/data/gold/*
+
+# Coverage output
+.coverage
+htmlcov/

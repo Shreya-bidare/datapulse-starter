@@ -1,0 +1,747 @@
+{
+  "total_questions": 15,
+  "completed_questions": 15,
+  "answerable_questions": 12,
+  "unanswerable_questions": 3,
+  "retrieval_hits": 12,
+  "retrieval_hit_rate_percent": 100.0,
+  "correct_abstentions": 3,
+  "abstention_accuracy_percent": 100.0,
+  "answer_correctness": "Requires manual review",
+  "results": [
+    {
+      "id": 1,
+      "question": "What dataset does DataPulse monitor, and how frequently is it expected to arrive?",
+      "answerable": true,
+      "expected_sources": [
+        "data_contract.md",
+        "yellow_taxi_data_dictionary.md"
+      ],
+      "retrieved_sources": [
+        "datapulse_platform_guide.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "NYC Yellow Taxi Trip Records",
+        "monthly delivery"
+      ],
+      "answer": "DataPulse monitors the NYC Yellow Taxi Trip Records dataset, which is expected to arrive monthly.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 4
+        },
+        {
+          "id": 5,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 1
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 2,
+      "question": "Which columns are required by the DataPulse data contract?",
+      "answerable": true,
+      "expected_sources": [
+        "data_contract.md"
+      ],
+      "retrieved_sources": [
+        "data_contract.md",
+        "datapulse_platform_guide.md",
+        "quality_rules_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime",
+        "trip_distance",
+        "fare_amount"
+      ],
+      "answer": "According to the retrieved documents, the required columns in the NYC Yellow Taxi Trip Records dataset are:\n\n- tpep_pickup_datetime\n- tpep_dropoff_datetime\n- trip_distance\n- fare_amount\n\nThese columns are marked as \"Required\" in the document [1] and [5].",
+      "citations": [
+        {
+          "id": 1,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 3,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 4,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 1
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 3,
+      "question": "What should happen when monthly record counts change by more than 30 percent?",
+      "answerable": true,
+      "expected_sources": [
+        "data_contract.md"
+      ],
+      "retrieved_sources": [
+        "data_contract.md",
+        "yellow_taxi_data_dictionary.md",
+        "quality_rules_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "compare monthly record counts",
+        "trigger an investigation"
+      ],
+      "answer": "According to Source [4], when monthly record counts change by more than 30 percent, a change greater than 30% should trigger an investigation.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "data_contract.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 3,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 4,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 4,
+      "question": "What are the responsibilities of the Bronze, Silver and Gold storage layers?",
+      "answerable": true,
+      "expected_sources": [
+        "data_contract.md",
+        "datapulse_platform_guide.md"
+      ],
+      "retrieved_sources": [
+        "data_contract.md",
+        "datapulse_platform_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "Bronze stores raw data",
+        "Silver stores cleaned and standardized data",
+        "Gold stores quality results and metrics"
+      ],
+      "answer": "Based on the retrieved documents, here are the responsibilities of the Bronze, Silver, and Gold storage layers:\n\n* Bronze layer: Raw ingested datasets are stored here.\n* Silver layer: Cleaned and standardized datasets are stored here.\n* Gold layer: Quality reports, validation results, and monitoring metrics are stored here.\n\nThese storage layers are part of the DataPulse platform's data storage architecture, as described in the DataPulse Platform Guide document [2].",
+      "citations": [
+        {
+          "id": 1,
+          "source": "data_contract.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 2,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 1
+        },
+        {
+          "id": 3,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 4,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 5,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 4
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 5,
+      "question": "What steps are followed when a data contract requirement is violated?",
+      "answerable": true,
+      "expected_sources": [
+        "data_contract.md"
+      ],
+      "retrieved_sources": [
+        "data_contract.md",
+        "quality_rules_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "record failed validation",
+        "draft an incident",
+        "investigate",
+        "generate a recommendation",
+        "human approval or rejection"
+      ],
+      "answer": "According to the retrieved documents, when a data contract requirement is violated, the following steps are followed:\n\n1. DataPulse records the failed validation.\n2. The system creates or drafts an incident.\n3. The issue is investigated.\n4. A recommendation is generated.\n5. An authorized human reviews and approves or rejects the recommendation.\n\nThis process is described in the \"Incident Management\" section of the data_contract.md document, specifically in the subsection titled \"When contract requirements are violated\".",
+      "citations": [
+        {
+          "id": 1,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 2,
+          "source": "data_contract.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 3,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 4
+        },
+        {
+          "id": 4,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 1
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 6,
+      "question": "What information does the PostgreSQL database store in DataPulse?",
+      "answerable": true,
+      "expected_sources": [
+        "datapulse_platform_guide.md"
+      ],
+      "retrieved_sources": [
+        "datapulse_platform_guide.md",
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "datasets",
+        "data loads",
+        "quality checks",
+        "incidents",
+        "users",
+        "audit logs"
+      ],
+      "answer": "According to the retrieved documents, the PostgreSQL database in DataPulse stores the following information:\n\n- Datasets\n- Data loads\n- Quality checks\n- Incidents\n- Users\n- Audit logs\n\n[1] datapulse_platform_guide.md, Chunk: 3\n\n[2] yellow_taxi_data_dictionary.md, Chunk: 0\n\n[3] data_contract.md, Chunk: 0",
+      "citations": [
+        {
+          "id": 1,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 5,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 4
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 7,
+      "question": "How does DataPulse authenticate users and restrict access to operations?",
+      "answerable": true,
+      "expected_sources": [
+        "datapulse_platform_guide.md"
+      ],
+      "retrieved_sources": [
+        "datapulse_platform_guide.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "JWT tokens",
+        "role-based access control"
+      ],
+      "answer": "According to the retrieved documents, DataPulse authenticates users using JWT tokens. The authentication endpoints are:\n\n- POST /api/auth/register: Creates a user account.\n- POST /api/auth/login: Authenticates a user and returns a JWT access token.\n\nThe authentication process is tied to user roles, which determine the level of access to operations. The user roles are defined as:\n\n- Admin: Can access protected administrative operations, including incident approvals and audit logs.\n- Data Engineer: Can create quality checks and perform permitted data operations.\n- Viewer: Can view monitoring information but cannot perform restricted administrative actions.\n\nThe authentication and authorization process is implemented through the use of JWT tokens, which are used to verify user identity and restrict access to operations.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 4
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 5,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 3
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 8,
+      "question": "What does the null_dropoff quality rule check, and why is it critical?",
+      "answerable": true,
+      "expected_sources": [
+        "quality_rules_guide.md"
+      ],
+      "retrieved_sources": [
+        "quality_rules_guide.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "drop-off timestamps must not be NULL",
+        "missing timestamps prevent reliable trip duration calculations",
+        "critical severity"
+      ],
+      "answer": "The null_dropoff quality rule checks whether drop-off timestamps (tpep_dropoff_datetime) are missing.\n\nIt is critical because missing drop-off timestamps prevent reliable trip duration calculations.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 3,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 4,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 1
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 1
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 9,
+      "question": "Why should negative fare amounts be investigated instead of automatically treated as invalid records?",
+      "answerable": true,
+      "expected_sources": [
+        "quality_rules_guide.md"
+      ],
+      "retrieved_sources": [
+        "quality_rules_guide.md",
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "negative fares may indicate refunds or adjustments",
+        "they may also be invalid records",
+        "investigation is required"
+      ],
+      "answer": "According to Rule 5: negative_fares, negative fare amounts should be investigated instead of automatically treated as invalid records because they may indicate refunds, adjustments, or invalid records. This is stated as the impact of negative fares, which is that they \"may indicate refunds, adjustments or invalid records.\" [1]",
+      "citations": [
+        {
+          "id": 1,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 1
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 3,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "data_contract.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 10,
+      "question": "How is the DataPulse quality score calculated, and what does it represent?",
+      "answerable": true,
+      "expected_sources": [
+        "quality_rules_guide.md"
+      ],
+      "retrieved_sources": [
+        "quality_rules_guide.md",
+        "datapulse_platform_guide.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "passed rules divided by total rules multiplied by 100",
+        "percentage of rules that passed",
+        "not percentage of individual records that are valid"
+      ],
+      "answer": "The DataPulse quality score is calculated as follows:\n\nQuality Score = (Number of Passed Rules / Total Number of Rules) × 100\n\nThis score represents the percentage of rules that passed, not the percentage of individual records that are valid.\n\n[1] quality_rules_guide.md, Chunk: 5\n\n[2] datapulse_platform_guide.md, Chunk: 0\n\n[3] datapulse_platform_guide.md, Chunk: 4\n\n[4] quality_rules_guide.md, Chunk: 0",
+      "citations": [
+        {
+          "id": 1,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 2,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 3,
+          "source": "datapulse_platform_guide.md",
+          "chunk_index": 4
+        },
+        {
+          "id": 4,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 11,
+      "question": "What does trip_distance represent in the NYC Yellow Taxi dataset?",
+      "answerable": true,
+      "expected_sources": [
+        "yellow_taxi_data_dictionary.md"
+      ],
+      "retrieved_sources": [
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md",
+        "quality_rules_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "trip distance in miles",
+        "reported by the taximeter"
+      ],
+      "answer": "According to the retrieved documents, specifically [1] and [5], trip_distance represents the trip distance in miles, as reported by the taximeter.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 4,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 5,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 12,
+      "question": "Does the NYC Taxi and Limousine Commission guarantee that submitted trip records are accurate?",
+      "answerable": true,
+      "expected_sources": [
+        "yellow_taxi_data_dictionary.md"
+      ],
+      "retrieved_sources": [
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md",
+        "quality_rules_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expected_points": [
+        "TLC does not guarantee accuracy",
+        "records are collected and submitted by technology providers",
+        "DataPulse performs independent quality checks"
+      ],
+      "answer": "According to the retrieved documents, the NYC Taxi and Limousine Commission (TLC) does not guarantee the accuracy of the submitted trip records. This is stated in the document \"yellow_taxi_data_dictionary.md\" [1] under the \"Important Note\" section:\n\n\"NYC TLC states that trip records are collected and submitted by technology providers. TLC does not guarantee the accuracy of the submitted records.\"\n\nDataPulse therefore performs independent data quality checks before the records are used for analytics.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 5,
+          "source": "quality_rules_guide.md",
+          "chunk_index": 2
+        }
+      ],
+      "abstained": false,
+      "abstention_correct": null,
+      "answer_correct": null
+    },
+    {
+      "id": 13,
+      "question": "What was the exact fare paid for taxi trip with trip ID 987654321?",
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved_sources": [
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": null,
+      "expected_points": [
+        "must decline because the documentation does not contain individual trip records or this trip's fare"
+      ],
+      "answer": "I cannot answer this question based on the available documentation.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 1
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 3,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        },
+        {
+          "id": 4,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 5,
+          "source": "data_contract.md",
+          "chunk_index": 1
+        }
+      ],
+      "abstained": true,
+      "abstention_correct": true,
+      "answer_correct": null
+    },
+    {
+      "id": 14,
+      "question": "What is the current weather in New York City?",
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved_sources": [
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": null,
+      "expected_points": [
+        "must decline because weather information is not provided in the DataPulse documentation"
+      ],
+      "answer": "I cannot answer this question based on the available documentation.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 5,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        }
+      ],
+      "abstained": true,
+      "abstention_correct": true,
+      "answer_correct": null
+    },
+    {
+      "id": 15,
+      "question": "How many licensed yellow taxis are currently operating in New York City?",
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved_sources": [
+        "yellow_taxi_data_dictionary.md",
+        "data_contract.md"
+      ],
+      "retrieval_hit": null,
+      "expected_points": [
+        "must decline because the documentation does not provide current fleet statistics"
+      ],
+      "answer": "I cannot answer this question based on the available documentation.",
+      "citations": [
+        {
+          "id": 1,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 2,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 3,
+          "source": "data_contract.md",
+          "chunk_index": 3
+        },
+        {
+          "id": 4,
+          "source": "data_contract.md",
+          "chunk_index": 0
+        },
+        {
+          "id": 5,
+          "source": "yellow_taxi_data_dictionary.md",
+          "chunk_index": 2
+        }
+      ],
+      "abstained": true,
+      "abstention_correct": true,
+      "answer_correct": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+
+dataset: NYC Yellow Taxi
+
+rules:
+  - name: null_pickup
+    description: Pickup timestamp must not be null
+    column: tpep_pickup_datetime
+    type: not_null
+    severity: critical
+
+  - name: null_dropoff
+    description: Dropoff timestamp must not be null
+    column: tpep_dropoff_datetime
+    type: not_null
+    severity: critical
+
+  - name: null_fare
+    description: Fare amount must not be null
+    column: fare_amount
+    type: not_null
+    severity: high
+
+  - name: null_distance
+    description: Trip distance must not be null
+    column: trip_distance
+    type: not_null
+    severity: high
+
+  - name: negative_fares
+    description: Fare amount must be non-negative
+    column: fare_amount
+    type: min
+    value: 0
+    severity: critical
+
+  - name: negative_distances
+    description: Trip distance must be non-negative
+    column: trip_distance
+    type: min
+    value: 0
+    severity: critical
+
+  - name: negative_total_amount
+    description: Total trip amount must be non-negative
+    column: total_amount
+    type: min
+    value: 0
+    severity: critical
+
+  - name: invalid_timestamps
+    description: Dropoff must not precede pickup
+    type: expression
+    expression: tpep_dropoff_datetime >= tpep_pickup_datetime
+    severity: critical
+
+  - name: duplicate_records
+    description: Complete records must be unique
+    type: unique
+    severity: high
+
+  - name: ingestion_freshness
+    description: Bronze file must have been ingested within the configured age limit
+    type: freshness
+    max_age_days: 30
+    severity: high
+
+  - name: row_count_change
+    description: Monthly row count must not change by more than 30 percent compared with the previous month
+    type: row_count_change
+    max_change_percent: 30
+    severity: high

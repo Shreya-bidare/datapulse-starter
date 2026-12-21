@@ -1,0 +1,14 @@
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+psycopg[binary]==3.2.3
+SQLAlchemy==2.0.36
+duckdb==1.2.2
+pyarrow==19.0.1
+numpy==2.2.2
+PyYAML==6.0.2
+PyJWT==2.10.1
+pwdlib[argon2]==0.2.1
+sentence-transformers
+pgvector
+python-multipart==0.0.20
