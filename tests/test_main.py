@@ -41,3 +41,22 @@ def test_api_routes_are_registered():
     assert "/api/auth/login" in paths
     assert "/api/knowledge/ask" in paths
     assert "/api/agent/run" in paths
+
+
+def test_non_admin_cannot_approve_incident():
+    from types import SimpleNamespace
+    from app.dependencies import get_current_user
+
+    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(
+        username="test_viewer",
+        role="viewer"
+    )
+
+    try:
+        response = client.patch(
+            "/api/incidents/1/approve",
+            json={"status": "approved"}
+        )
+        assert response.status_code == 403
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
