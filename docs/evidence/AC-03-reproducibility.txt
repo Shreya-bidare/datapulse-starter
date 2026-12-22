@@ -1,0 +1,36 @@
+DATAPULSE - AC-03 REPRODUCIBILITY EVIDENCE
+Date: 2026-12-22
+
+OBJECTIVE
+Verify that repeated quality evaluations using the same input
+produce identical quality results.
+
+JANUARY 2025
+Total rows: 3,475,226
+Quality score: 70.0%
+Passed rules: 7
+Failed rules: 3
+Skipped rules: 1
+Comparison: EXACT MATCH = TRUE
+
+FEBRUARY 2025
+Total rows: 3,577,543
+Quality score: 72.73%
+Passed rules: 8
+Failed rules: 3
+Skipped rules: 0
+Comparison: EXACT MATCH = TRUE
+
+JANUARY INPUT SHA256
+9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a
+
+FEBRUARY INPUT SHA256
+037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3
+
+RESULT
+Both months produced identical quality metrics, rule statuses,
+and failed-record counts across two evaluations.
+
+NOTE
+This evidence covers two monthly evaluations. It does not establish
+a formal seeded-randomness or full-pipeline checksum acceptance test.
