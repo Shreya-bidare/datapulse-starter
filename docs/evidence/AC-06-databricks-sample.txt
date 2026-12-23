@@ -1,0 +1,35 @@
+AC-06: Databricks Free Edition 10% Sample Verification
+Date: 2026-12-23
+
+Platform: Databricks Free Edition
+Notebook: DataPulse_Bronze_Silver_Gold
+Compute: Serverless
+
+Full Bronze rows: 48,722,602
+Sampled Bronze rows: 4,873,894
+Actual sample percentage: approximately 10.003%
+Sampling method: Stratified sampleBy month
+Random seed: 42
+
+Monthly verification:
+Month    Sampled Rows    Gold Rows    Rules
+2025-01  347659          347659       9
+2025-02  358774          358774       9
+2025-03  414413          414413       9
+2025-04  396810          396810       9
+2025-05  459186          459186       9
+2025-06  432891          432891       9
+2025-07  390506          390506       9
+2025-08  357786          357786       9
+2025-09  424910          424910       9
+2025-10  444712          444712       9
+2025-11  416805          416805       9
+2025-12  429442          429442       9
+
+Verification:
+- All 12 months included.
+- Gold row counts match sampled Bronze row counts.
+- 9 quality rules evaluated per month.
+- Gold Delta table updated successfully.
+
+Result: PASS — end-to-end 10% sample evaluation verified.
