@@ -1,22 +1,30 @@
 AC-04: Agent Citation Verification
+Date: 2026-12-23
 
-Completed agent runs with valid citations:
+Acceptance criterion:
+10 agent outputs must each contain at least one valid citation.
 
-Run 8: 5 citations
-Run 9: 5 citations
-Run 10: 5 citations
-Run 12: 5 citations
-Run 26: 7 citations
-Run 27: 5 citations
-Run 36: 5 citations
-Run 39: 5 citations
+Verification:
+- Verified 10 completed agent runs in PostgreSQL.
+- Every run contains successful search_docs results.
+- Every run has at least 5 distinct citations.
+- Citations include source filenames and chunk indexes.
+- Failed run 1 was excluded.
+
+Verified runs:
+Run 41: 5 citations
 Run 40: 5 citations
+Run 39: 5 citations
+Run 36: 5 citations
+Run 27: 5 citations
+Run 26: 7 citations
+Run 12: 5 citations
+Run 10: 5 citations
+Run 9: 5 citations
+Run 8: 5 citations
 
-Result:
-9 completed agent runs verified.
-All 9 have at least one valid source and chunk-index citation.
-Run 1 returned 5 citations but its execution failed after reaching
-the six-step limit, so it is excluded from completed-output evidence.
+Automated tests:
+- Citation extraction from successful search_docs steps.
+- Failed search_docs steps are ignored.
 
-Status: Partial acceptance evidence. One additional completed
-agent output with valid citation is required for the strict 10-output target.
+Result: PASS — 10/10 completed agent outputs have valid citations.
