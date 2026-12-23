@@ -5,10 +5,9 @@ from datetime import datetime, timedelta, timezone
 from pwdlib import PasswordHash
 from fastapi import HTTPException, status
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "datapulse-development-secret-change-before-deployment"
-)
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY environment variable must be set")
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
