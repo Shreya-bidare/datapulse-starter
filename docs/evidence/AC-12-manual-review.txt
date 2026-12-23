@@ -1,0 +1,25 @@
+AC-12: RAG Evaluation Manual Review
+===================================
+
+Total questions: 15
+Answerable questions: 12
+Unanswerable questions: 3
+Retrieval hits: 12/12 (100%)
+Correct abstentions: 3/3 (100%)
+
+Manual answer review:
+- Fully correct: 10/12
+- Partially correct: 2/12
+- Q3: Answer correctly states that a change greater than 30% triggers an investigation, but omits the explicit comparison with previous monthly record counts.
+- Q8: Answer correctly explains the null_dropoff check and its impact, but omits Critical severity.
+
+Source verification:
+- data_contract.md, Volume Monitoring section, confirms monthly comparison and investigation threshold.
+- quality_rules_guide.md, Rule 2: null_dropoff, confirms Critical severity.
+
+Unanswerable questions:
+- Q13: Correctly declined.
+- Q14: Correctly declined.
+- Q15: Correctly declined.
+
+Overall: Retrieval and abstention targets met. Manual review identified two partial answers; answer correctness is not claimed as 100%.
