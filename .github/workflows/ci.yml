@@ -44,6 +44,7 @@ jobs:
       - name: Run backend tests with coverage
         env:
           DATABASE_URL: postgresql+psycopg://datapulse:datapulse_dev@localhost:5432/datapulse
+          SECRET_KEY: ci-only-test-secret-not-used-in-production-1234567890
         run: |
           PYTHONPATH=.:backend pytest -q --cov=backend/app --cov-report=term-missing
 
