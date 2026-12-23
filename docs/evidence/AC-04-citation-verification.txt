@@ -1,0 +1,22 @@
+AC-04: Agent Citation Verification
+
+Completed agent runs with valid citations:
+
+Run 8: 5 citations
+Run 9: 5 citations
+Run 10: 5 citations
+Run 12: 5 citations
+Run 26: 7 citations
+Run 27: 5 citations
+Run 36: 5 citations
+Run 39: 5 citations
+Run 40: 5 citations
+
+Result:
+9 completed agent runs verified.
+All 9 have at least one valid source and chunk-index citation.
+Run 1 returned 5 citations but its execution failed after reaching
+the six-step limit, so it is excluded from completed-output evidence.
+
+Status: Partial acceptance evidence. One additional completed
+agent output with valid citation is required for the strict 10-output target.
