@@ -1,0 +1,50 @@
+DATAPULSE - AC-02 INJECTED DEFECT DETECTION EVIDENCE
+Date: 2026-12-23
+
+OBJECTIVE
+Verify that all 11 configured data quality rules detect their
+corresponding injected defects.
+
+TEST APPROACH
+Automated pytest tests create controlled Parquet datasets.
+Each rule is evaluated against valid data (PASS) and defective
+data (FAIL).
+
+NINE DATA QUALITY RULES
+1. null_pickup - Injected a NULL pickup timestamp.
+2. null_dropoff - Injected a NULL dropoff timestamp.
+3. null_fare - Injected a NULL fare amount.
+4. null_distance - Injected a NULL trip distance.
+5. negative_fares - Injected a negative fare amount.
+6. negative_distances - Injected a negative trip distance.
+7. negative_total_amount - Injected a negative total amount.
+8. invalid_timestamps - Injected dropoff before pickup.
+9. duplicate_records - Inserted a duplicate record.
+
+TWO ADDITIONAL RULES
+10. ingestion_freshness
+    Tested with a recent file and a file aged 45 days.
+    Configured maximum age: 30 days.
+
+11. row_count_change
+    Tested a 20% increase (PASS) and a 50% increase (FAIL).
+    Configured maximum change: 30%.
+
+TEST RESULTS
+Command:
+PYTHONPATH=.:backend pytest -q tests/test_quality_rules.py
+
+Result: 22 passed, 0 failed.
+
+BREAKDOWN
+9 original rules x 2 scenarios = 18 tests.
+Freshness x 2 scenarios = 2 tests.
+Row count change x 2 scenarios = 2 tests.
+
+TOTAL: 22 PASSED, 0 FAILED.
+
+CONCLUSION
+All 11 configured quality rules passed their positive and
+negative unit test scenarios. This provides evidence of 100%
+detection across the 11 tested defect scenarios, not every
+possible real-world data defect.
