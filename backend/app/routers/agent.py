@@ -25,6 +25,45 @@ def parse_json(value):
         return value
 
 
+def extract_citations(steps):
+    citations = []
+    seen = set()
+
+    for step in steps:
+        if step.tool_name != "search_docs" or step.status != "success":
+            continue
+
+        output = parse_json(step.tool_output)
+
+        if not isinstance(output, dict):
+            continue
+
+        for result in output.get("results", []):
+            if not isinstance(result, dict):
+                continue
+
+            source = result.get("source")
+            chunk_index = result.get("chunk_index")
+
+            if not source or chunk_index is None:
+                continue
+
+            key = (source, chunk_index)
+
+            if key in seen:
+                continue
+
+            seen.add(key)
+
+            citations.append({
+                "id": len(citations) + 1,
+                "source": source,
+                "chunk_index": chunk_index
+            })
+
+    return citations
+
+
 @router.post("/run")
 def execute_agent(
     request: AgentQuestion,
@@ -96,6 +135,7 @@ def get_agent_run(
         "recommendation": run.final_recommendation,
         "created_at": run.created_at,
         "completed_at": run.completed_at,
+        "citations": extract_citations(steps),
         "trace": [
             {
                 "step": step.step_number,

@@ -317,3 +317,71 @@ def test_create_quality_check():
     db.add.assert_called_once()
     db.commit.assert_called_once()
     db.refresh.assert_called_once()
+
+
+# ---------------- AGENT CITATION TESTS ----------------
+
+def test_extract_citations_from_successful_search_docs():
+    import json
+    from types import SimpleNamespace
+
+    steps = [
+        SimpleNamespace(
+            tool_name="search_docs",
+            status="success",
+            tool_output=json.dumps({
+                "results": [
+                    {"source": "quality_rules_guide.md", "chunk_index": 3},
+                    {"source": "data_contract.md", "chunk_index": 2},
+                    {"source": "quality_rules_guide.md", "chunk_index": 3}
+                ]
+            })
+        )
+    ]
+
+    import ast
+    from pathlib import Path
+
+    source = Path("backend/app/routers/agent.py").read_text()
+    tree = ast.parse(source)
+    node = next(
+        n for n in tree.body
+        if isinstance(n, ast.FunctionDef) and n.name == "extract_citations"
+    )
+    namespace = {"parse_json": json.loads}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), "agent.py", "exec"), namespace)
+    result = namespace["extract_citations"](steps)
+
+    assert len(result) == 2
+    assert result[0]["source"] == "quality_rules_guide.md"
+    assert result[1]["source"] == "data_contract.md"
+
+
+def test_extract_citations_ignores_failed_search_docs():
+    import json
+    from types import SimpleNamespace
+
+    steps = [
+        SimpleNamespace(
+            tool_name="search_docs",
+            status="failed",
+            tool_output=json.dumps({
+                "results": [
+                    {"source": "data_contract.md", "chunk_index": 2}
+                ]
+            })
+        )
+    ]
+
+    import ast
+    from pathlib import Path
+
+    source = Path("backend/app/routers/agent.py").read_text()
+    tree = ast.parse(source)
+    node = next(
+        n for n in tree.body
+        if isinstance(n, ast.FunctionDef) and n.name == "extract_citations"
+    )
+    namespace = {"parse_json": json.loads}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), "agent.py", "exec"), namespace)
+    assert namespace["extract_citations"](steps) == []
