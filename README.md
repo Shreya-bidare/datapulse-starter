@@ -380,6 +380,9 @@ These limitations are documented rather than presented as completed functionalit
 ### Data Loads
 
 ![Data Loads](docs/screenshots/data-loads.png)
+### RAG Assistant
+
+![RAG Assistant](docs/screenshots/rag-assistant.png)
 
 ## Project Information
 
