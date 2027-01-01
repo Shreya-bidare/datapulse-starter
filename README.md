@@ -375,8 +375,10 @@ These limitations are documented rather than presented as completed functionalit
 
 ---
 ## Application Screenshot
-
 ![DataPulse Dashboard](docs/screenshots/Screenshot%202027-01-01%20at%207.28.48%E2%80%AFPM.png)
+
+### Data Loads
+![Data Loads](docs/screenshots/Screenshot%202027-01-01%20at%207.32.02%E2%80%AFPM.png)
 
 
 ## Project Information
