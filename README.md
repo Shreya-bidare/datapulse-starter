@@ -384,6 +384,10 @@ These limitations are documented rather than presented as completed functionalit
 
 ![RAG Assistant](docs/screenshots/rag-assistant.png)
 
+### AI Investigation Agent
+
+![AI Agent](docs/screenshots/ai-agent.png)
+
 ## Project Information
 
 **Project:** DataPulse – Automated Data Quality Monitoring Platform
